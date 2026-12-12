@@ -40,7 +40,7 @@ export function ContactClient() {
               className="type-body mt-5 mb-0 max-w-[50ch]"
               style={{ color: 'var(--text-muted)' }}
             >
-              Email me about web design, product work, or a project you would like to discuss.
+              Tell me what you’re building, whether you want to swap notes or need help getting a project underway.
             </p>
 
             <div

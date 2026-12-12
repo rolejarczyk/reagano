@@ -32,8 +32,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const isStoryHome = pathname === '/'
-  const showSurface = scrolled && !isStoryHome
+  const showSurface = scrolled
 
   return (
     <header

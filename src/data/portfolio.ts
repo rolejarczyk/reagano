@@ -54,9 +54,9 @@ export const SITE_CONFIG = {
 
 export const STORY_CHAPTERS = [
   { id: 'intro', label: 'Intro' },
-  { id: 'craft', label: 'Craft' },
-  { id: 'ventures', label: 'Ventures' },
   { id: 'work', label: 'Work' },
+  { id: 'ventures', label: 'Ventures' },
+  { id: 'notes', label: 'Notes' },
   { id: 'connect', label: 'Connect' },
 ] as const
 
@@ -113,9 +113,9 @@ export const PROJECTS: ProjectItem[] = [
     title: 'reagano.com',
     category: 'Interactive',
     year: '2026',
-    role: 'Design, 3D WebGL & Architecture',
+    role: 'Design & Frontend Development',
     summary:
-      'I built this portfolio around a Three.js scene that stays in place as the chapters change.',
+      'I built this portfolio around a series of photographs and short chapters about my work.',
     outcome:
       'The site is a static Next.js export on Cloudflare Pages. Chapters support keyboard and touch navigation.',
     image: '/images/reagan-desk.jpg',
@@ -164,8 +164,8 @@ export const DISPATCHES: DispatchItem[] = [
   {
     id: 'launch-3d-story',
     date: 'December 2026',
-    title: 'Building the 3D homepage for reagano.com',
-    body: 'I wanted visitors to move through the homepage one chapter at a time. A single Three.js scene stays mounted while the camera moves and the text fades between chapters.',
+    title: 'Rebuilding the homepage for reagano.com',
+    body: 'The homepage uses a shared photograph frame across chapters so the motion connects each part of the story. I added direct ways to get in touch about building together or getting help with a project.',
     projectSlug: 'reagano-story-engine',
     projectTitle: 'reagano.com',
   },

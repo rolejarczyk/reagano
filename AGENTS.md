@@ -11,3 +11,5 @@ Use confirmed, public details in drafts. Ask before including private project na
 ## Portfolio
 
 Use the existing reagano.com repository for portfolio changes once it is identified. Feature selected projects and startups with a short description of what they do, my role, and a demo, screenshot, or public link where available. Add my X profile once I confirm the handle. When a milestone has a public portfolio page, use that page as the destination in relevant X drafts.
+
+After verifying a completed portfolio change, commit and push the changes for that task automatically unless I ask to keep them local. On main, verify that Cloudflare Pages serves the new deployment.
