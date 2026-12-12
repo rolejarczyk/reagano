@@ -24,7 +24,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center gap-6">
           <Link href="/" className="type-sm no-underline" style={{ color: 'var(--text-muted)' }}>
-            Story
+            Home
           </Link>
           <Link href="/work" className="type-sm no-underline" style={{ color: 'var(--text-muted)' }}>
             Work

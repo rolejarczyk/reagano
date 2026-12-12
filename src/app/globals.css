@@ -158,23 +158,6 @@ textarea:focus-visible {
   border-color: var(--accent);
 }
 
-.portrait-hero-mask {
-  mask-image: radial-gradient(
-    ellipse 46% 52% at 50% 44%,
-    #000 32%,
-    rgba(0, 0, 0, 0.72) 52%,
-    rgba(0, 0, 0, 0.2) 66%,
-    transparent 76%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 46% 52% at 50% 44%,
-    #000 32%,
-    rgba(0, 0, 0, 0.72) 52%,
-    rgba(0, 0, 0, 0.2) 66%,
-    transparent 76%
-  );
-}
-
 .portrait-gallery-frame {
   position: relative;
   overflow: hidden;
@@ -259,206 +242,228 @@ textarea:focus-visible {
   }
 }
 
-/* One image frame and one reading position carry through the whole story. */
-.portfolio-story {
-  display: grid;
-  min-height: 100svh;
-  grid-template-rows: 1fr auto;
+
+.home-page {
+  position: relative;
+  z-index: 1;
   background: #0c0c0e;
 }
 
-.portfolio-stage {
+.home-width {
+  width: min(100% - 3rem, 72rem);
+  margin-inline: auto;
+}
+
+.home-hero {
   position: relative;
   display: grid;
-  align-items: center;
+  align-items: end;
+  min-height: min(50rem, 93svh);
   isolation: isolate;
-  min-width: 0;
-  touch-action: pan-y pinch-zoom;
-}
-
-.portfolio-film {
-  position: absolute;
-  inset: 0 0 0 34%;
-  z-index: -1;
   overflow: hidden;
-  background: #191411;
 }
 
-.portfolio-film::after {
+.home-portrait,
+.home-hero::after {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 27%;
+  z-index: -1;
+  width: 73%;
+  height: 100%;
+}
+
+.home-portrait {
+  object-fit: cover;
+  object-position: 57% 29%;
+}
+
+.home-hero::after {
   content: '';
   background:
-    linear-gradient(90deg, #0c0c0e 0%, #0c0c0e99 25%, transparent 66%),
-    linear-gradient(0deg, #0c0c0e 0%, transparent 28%, transparent 75%, #0c0c0e66 100%);
+    linear-gradient(90deg, #0c0c0e, #0c0c0ecc 21%, transparent 66%),
+    linear-gradient(0deg, #0c0c0e, transparent 44%, transparent 76%, #0c0c0e73);
 }
 
-.portfolio-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 32%;
-  opacity: 0;
-  transition: opacity 480ms ease-in-out;
+.home-intro {
+  padding-block: 8rem clamp(3.5rem, 10vh, 7rem);
 }
 
-.portfolio-frame[data-current='true'] {
-  opacity: 1;
-}
-
-.portfolio-panels {
-  width: min(100%, 84rem);
-  margin-inline: auto;
-  padding: clamp(7rem, 14vh, 10rem) clamp(1.5rem, 6vw, 6rem) 4rem;
-  display: grid;
-  grid-template-columns: min(48rem, 66%);
-  align-items: center;
-}
-
-.portfolio-panel {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.4rem);
-  transition: opacity 260ms ease-in, transform 480ms var(--ease-out-expo), visibility 0s linear 260ms;
-}
-
-.portfolio-panel[data-current='true'] {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-  transition: opacity 380ms ease-out 100ms, transform 480ms var(--ease-out-expo), visibility 0s;
-}
-
-.portfolio-panel :is(h1, h2) {
-  max-width: 15ch;
-  margin: 0 0 1.5rem;
+.home-intro h1,
+.home-page h2,
+.home-project h3 {
+  margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(3rem, 6.95vw, 6.6rem);
-  letter-spacing: -0.055em;
-  line-height: 0.94;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
   text-wrap: balance;
 }
 
-.portfolio-panel :is(h1, h2):focus {
-  outline: none;
+.home-intro h1 {
+  max-width: 10ch;
+  font-size: clamp(3.25rem, 8.6vw, 8.2rem);
+  font-weight: 800;
 }
 
-.portfolio-panel > p {
-  max-width: 43ch;
-  margin: 0 0 1.5rem;
-  color: var(--text-muted);
+.home-tagline {
+  margin: 1.2rem 0 0;
+  font-weight: 700;
   font-size: var(--text-body);
+  color: var(--accent);
 }
 
-.portfolio-invitations {
+.home-muted {
+  color: var(--text-muted);
+}
+
+.home-intro .home-muted {
+  max-width: 39ch;
+  margin: 0.65rem 0 1.55rem;
+}
+
+.home-work {
+  padding-block: 2.75rem clamp(4.5rem, 10vw, 8rem);
+}
+
+.home-page h2 {
+  font-size: var(--text-heading);
+  font-weight: 700;
+}
+
+.home-project {
   display: grid;
-  gap: 0.9rem;
-  max-width: 28rem;
-}
-
-.portfolio-invitations > div {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-
-.portfolio-invitations p {
-  margin: 0.25rem 0 0;
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-}
-
-.portfolio-social {
-  display: inline-flex;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
-  gap: 0.3rem;
-  width: fit-content;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  gap: clamp(1.75rem, 5vw, 5rem);
+  margin-top: 1.5rem;
 }
 
-.portfolio-chapters {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(0.25rem, 2vw, 1.5rem);
-  border-top: 1px solid var(--border);
-  padding: 0.55rem clamp(0.75rem, 4vw, 3rem) max(0.55rem, env(safe-area-inset-bottom));
+.home-project-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: #1b1714;
 }
 
-.portfolio-chapter-list {
+.home-project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.home-project:has(.link-editorial:is(:hover, :focus-visible)) img {
+  transform: scale(1.035);
+}
+
+.home-project h3 {
+  font-size: var(--text-heading);
+  font-weight: 700;
+}
+
+.home-project p {
+  margin: 0.75rem 0;
+}
+
+.home-project .link-editorial {
+  margin-top: 0.4rem;
+}
+
+.home-elsewhere {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 clamp(0.3rem, 2vw, 1.7rem);
+  align-items: center;
+  gap: 0.75rem 1.65rem;
+  margin-top: 1.5rem;
 }
 
-.portfolio-chapter-list button,
-.portfolio-arrow {
-  cursor: pointer;
-  min-height: 44px;
-  padding: 0.35rem 0.35rem;
+.home-elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
   color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
   font-size: var(--text-sm);
 }
 
-.portfolio-chapter-list button[aria-current='step'] {
-  color: var(--accent);
-  box-shadow: inset 0 -2px var(--accent);
+.home-elsewhere a:hover {
+  color: var(--text);
 }
 
-.portfolio-arrow {
+.home-connect {
+  border-top: 1px solid var(--border);
+  background: radial-gradient(ellipse at 8% 0%, #251c12, #101013 63%);
+}
+
+.home-contact-inner {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.home-invitations {
   display: grid;
-  place-items: center;
-  min-width: 44px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
 }
 
-.portfolio-arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
+.home-invitations > div {
+  border-top: 1px solid var(--border-strong);
+  padding-top: 0.7rem;
+}
+
+.home-invitations p {
+  margin: 0.55rem 0 0;
+  max-width: 42ch;
+}
+
+.home-page section[id] {
+  scroll-margin-top: 5rem;
 }
 
 @media (max-width: 720px) {
-  .portfolio-film {
+  .home-hero {
+    min-height: 0;
+  }
+
+  .home-portrait,
+  .home-hero::after {
     inset: 0 0 auto;
-    height: min(60svh, 29rem);
+    width: 100%;
+    height: clamp(21rem, 51svh, 29rem);
   }
 
-  .portfolio-film::after {
-    background: linear-gradient(0deg, #0c0c0e, #0c0c0e11 58%, #0c0c0e55);
+  .home-portrait {
+    object-position: 50% 30%;
   }
 
-  .portfolio-panels {
+  .home-hero::after {
+    background: linear-gradient(0deg, #0c0c0e 2%, transparent 58%, transparent 78%, #0c0c0e66);
+  }
+
+  .home-intro {
+    padding-block: clamp(16rem, 40svh, 23rem) 2.75rem;
+  }
+
+  .home-project,
+  .home-invitations {
     grid-template-columns: minmax(0, 1fr);
-    padding-block: max(15rem, 36svh) 1.75rem;
-    align-items: end;
   }
+}
 
-  .portfolio-panel :is(h1, h2) {
-    font-size: clamp(2.65rem, 9.4vw, 4.5rem);
-    max-width: 16ch;
-    margin-bottom: 1rem;
-  }
-
-  .portfolio-panel > p {
-    margin-bottom: 1.15rem;
-  }
-
-  .portfolio-arrow {
-    display: none;
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home-page) {
+    scroll-behavior: smooth;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portfolio-frame,
-  .portfolio-panel,
-  .portfolio-panel[data-current='true'] {
-    transform: none;
+  .home-project-image img {
     transition: none;
+  }
+
+  .home-project:has(.link-editorial:is(:hover, :focus-visible)) img {
+    transform: none;
   }
 }

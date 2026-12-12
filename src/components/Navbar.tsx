@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { SITE_CONFIG } from '@/data/portfolio'
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Story' },
+  { href: '/', label: 'Home' },
   { href: '/work', label: 'Work' },
   { href: '/ventures', label: 'Ventures' },
   { href: '/dispatches', label: 'Dispatches' },

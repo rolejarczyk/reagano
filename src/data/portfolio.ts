@@ -11,7 +11,6 @@ export interface ProjectItem {
   imageAlt: string
   url?: string
   urlLabel?: string
-  featuredInStory?: boolean
 }
 
 export interface VentureItem {
@@ -51,14 +50,6 @@ export const SITE_CONFIG = {
   githubUrl: 'https://github.com/rolejarczyk/reagano',
   location: 'United States',
 } as const
-
-export const STORY_CHAPTERS = [
-  { id: 'intro', label: 'Intro' },
-  { id: 'work', label: 'Work' },
-  { id: 'ventures', label: 'Ventures' },
-  { id: 'notes', label: 'Notes' },
-  { id: 'connect', label: 'Connect' },
-] as const
 
 export const VENTURES: VentureItem[] = [
   {
@@ -105,7 +96,6 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Sculptural dark glass architectural composition representing Obros Web Design',
     url: '/ventures',
     urlLabel: 'Explore the venture',
-    featuredInStory: true,
   },
   {
     id: 'reagano-story-engine',
@@ -115,14 +105,13 @@ export const PROJECTS: ProjectItem[] = [
     year: '2026',
     role: 'Design & Frontend Development',
     summary:
-      'I built this portfolio around a series of photographs and short chapters about my work.',
+      'I designed this portfolio to introduce my work and make it easy to get in touch.',
     outcome:
-      'The site is a static Next.js export on Cloudflare Pages. Chapters support keyboard and touch navigation.',
+      'The site is a static Next.js export on Cloudflare Pages.',
     image: '/images/reagan-desk.jpg',
     imageAlt: 'Reagan coding at a dark minimalist desk illuminated by warm lamp light',
     url: '/',
     urlLabel: 'Open the homepage',
-    featuredInStory: true,
   },
   {
     id: 'x-build-dispatch',
@@ -139,7 +128,6 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Dark precision-milled mechanical dial and prism representing product workflows',
     url: '/dispatches',
     urlLabel: 'Open dispatches',
-    featuredInStory: true,
   },
   {
     id: 'custom-design-systems',
@@ -156,7 +144,6 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Close-up of hands typing on a dark backlit mechanical keyboard',
     url: '/contact',
     urlLabel: 'Start a conversation',
-    featuredInStory: false,
   },
 ]
 
@@ -165,7 +152,7 @@ export const DISPATCHES: DispatchItem[] = [
     id: 'launch-3d-story',
     date: 'December 2026',
     title: 'Rebuilding the homepage for reagano.com',
-    body: 'The homepage uses a shared photograph frame across chapters so the motion connects each part of the story. I added direct ways to get in touch about building together or getting help with a project.',
+    body: 'I put my introduction, an Obros project, and two ways to reach me on the same page. Builders can share what they are working on, and people looking for help can tell me where they are stuck.',
     projectSlug: 'reagano-story-engine',
     projectTitle: 'reagano.com',
   },
