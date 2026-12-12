@@ -20,7 +20,7 @@ export default function VenturesPage() {
               className="type-body mt-5 mb-0 max-w-[58ch]"
               style={{ color: 'var(--text-muted)' }}
             >
-              Companies, creative studios, and independent software initiatives I have co-founded and continue to build.
+              I co-founded Obros and work on software experiments independently.
             </p>
           </div>
           <div className="md:col-span-4 md:flex md:justify-end">
@@ -95,13 +95,13 @@ export default function VenturesPage() {
           </div>
           <div className="md:col-span-7 flex flex-col items-start">
             <h2 className="type-heading m-0 max-w-xl text-[var(--text)]">
-              Small teams shipping outsized work
+              Work with me
             </h2>
             <p
               className="type-body mt-5 mb-0 max-w-[56ch]"
               style={{ color: 'var(--text-muted)' }}
             >
-              Whether launching a custom website through Obros Web Design or prototyping a new startup tool, I favor tight feedback loops, clear typography, and real shipped software over slide decks.
+              Get in touch about a website through Obros or a software prototype.
             </p>
           </div>
         </section>

@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer'
 
 export const metadata: Metadata = {
   title: 'Dispatches',
-  description: 'Build-in-public notes, launches, and design updates shared alongside X.',
+  description: 'Notes on projects, design decisions, and releases.',
 }
 
 export default function DispatchesPage() {
@@ -20,7 +20,7 @@ export default function DispatchesPage() {
               className="type-body mt-4 mb-0 max-w-[54ch]"
               style={{ color: 'var(--text-muted)' }}
             >
-              Build-in-public notes, launch reflections, and design breakthroughs shared alongside updates on X.
+              Notes on what I’m building and decisions I made along the way.
             </p>
           </div>
 
@@ -30,7 +30,7 @@ export default function DispatchesPage() {
             rel="noreferrer"
             className="btn-primary self-start"
           >
-            <span>Follow @{SITE_CONFIG.xHandle}</span>
+            <span>Follow reagan on X</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>

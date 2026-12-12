@@ -195,14 +195,14 @@ export function HomeStory() {
               className="type-body mt-4 mb-6 max-w-xl px-1"
               style={{ color: 'var(--text-muted)' }}
             >
-              Founder, designer, and engineer crafting web studios, software products, and startups in public.
+              I co-founded Obros Web Design. I design and build websites, and I make software to help with my own work.
             </p>
             <button
               type="button"
               onClick={() => jumpToChapter(1)}
               className="btn-primary"
             >
-              <span>Enter the story</span>
+              <span>How I work</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -219,19 +219,19 @@ export function HomeStory() {
         <div className="mx-auto grid h-full w-full max-w-7xl grid-cols-1 items-center gap-8 px-6 pb-24 pt-20 md:grid-cols-12 md:gap-12 sm:px-10">
           <div className="md:col-span-7 flex flex-col items-start">
             <h2 className="type-heading m-0 max-w-xl text-[var(--text)]">
-              Design direction meets production engineering
+              How I work
             </h2>
             <p
               className="type-body mt-5 mb-0 max-w-[56ch]"
               style={{ color: 'var(--text-muted)' }}
             >
-              I build interfaces that feel unmistakable in the first three seconds and hold up cleanly in production. From custom web studios to interactive 3D frontends, every detail serves clarity, speed, and real adoption.
+              At Obros I work on both design and frontend development, from the first layouts through launch.
             </p>
             <p
               className="type-body mt-4 mb-7 max-w-[56ch] hidden sm:block"
               style={{ color: 'var(--text-muted)' }}
             >
-              Working end to end lets ideas move straight from a rough visual instinct to deployed code on Cloudflare without losing their edge along the way.
+              For this site, I used Three.js to move a camera through a single scene as you switch chapters.
             </p>
             <button
               type="button"
@@ -271,7 +271,7 @@ export function HomeStory() {
         <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-center px-6 pb-24 pt-20 sm:px-10">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <h2 className="type-heading m-0 max-w-2xl text-[var(--text)]">
-              Ventures built from the ground up
+              Obros and independent work
             </h2>
 
             <div role="tablist" aria-label="Select venture" className="segmented-track self-start">
@@ -345,7 +345,7 @@ export function HomeStory() {
         <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-center px-6 pb-24 pt-20 sm:px-10">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="type-heading m-0 max-w-xl text-[var(--text)]">
-              Projects shaped to ship
+              Selected projects
             </h2>
 
             <div
@@ -439,7 +439,7 @@ export function HomeStory() {
 
           <div className="md:col-span-7 flex flex-col items-start">
             <h2 className="type-heading m-0 max-w-xl text-[var(--text)]">
-              Follow the builds as they ship on X
+              Get in touch
             </h2>
             <p
               className="type-body mt-5 mb-0 max-w-[54ch]"
@@ -467,7 +467,7 @@ export function HomeStory() {
                 rel="noreferrer"
                 className="btn-primary"
               >
-                <span>Follow @{SITE_CONFIG.xHandle} on X</span>
+                <span>Follow reagan on X</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>

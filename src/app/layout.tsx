@@ -20,11 +20,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Reagan Olejarczyk | Builder, Designer & Founder',
+    default: 'Reagan Olejarczyk',
     template: '%s | Reagan Olejarczyk',
   },
   description:
-    'Personal portfolio, ventures, and live build dispatches by Reagan Olejarczyk. Co-founder of Obros Web Design.',
+    'Reagan Olejarczyk, co-founder of Obros Web Design. Projects and notes on web development and software.',
   metadataBase: new URL('https://reagano.com'),
   icons: {
     icon: '/favicon.svg',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Reagan Olejarczyk | reagano.com',
     description:
-      'Founder, product designer, and engineer building web studios, software, and startups.',
+      'Co-founder of Obros Web Design. Projects and notes on web development and software.',
     url: 'https://reagano.com',
     type: 'website',
   },

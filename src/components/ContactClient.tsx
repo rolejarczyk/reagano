@@ -35,12 +35,12 @@ export function ContactClient() {
       <main className="mx-auto w-full max-w-7xl flex-1 px-6 pt-32 sm:px-10 sm:pt-36">
         <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:items-start">
           <div className="md:col-span-6 flex flex-col items-start">
-            <h1 className="type-hero m-0 text-[var(--text)]">Let us build</h1>
+            <h1 className="type-hero m-0 text-[var(--text)]">Contact</h1>
             <p
               className="type-body mt-5 mb-0 max-w-[50ch]"
               style={{ color: 'var(--text-muted)' }}
             >
-              Reach out for custom web design through Obros, product design partnerships, or startup collaborations.
+              Email me about web design, product work, or a project you would like to discuss.
             </p>
 
             <div
@@ -85,7 +85,7 @@ export function ContactClient() {
               >
                 <div>
                   <p className="type-sm m-0" style={{ color: 'var(--text-muted)' }}>
-                    Public updates
+                    X
                   </p>
                   <p className="type-subhead mt-1 mb-0 text-[var(--text)]">
                     @{SITE_CONFIG.xHandle} on X

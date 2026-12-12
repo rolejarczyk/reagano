@@ -29,7 +29,7 @@ export function WorkArchive() {
               className="type-body mt-4 mb-0 max-w-[58ch]"
               style={{ color: 'var(--text-muted)' }}
             >
-              Web studios, interactive 3D builds, and focused software systems designed and shipped end to end.
+              Projects from Obros and my independent work.
             </p>
           </div>
 
