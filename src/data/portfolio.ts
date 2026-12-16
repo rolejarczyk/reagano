@@ -44,7 +44,7 @@ export const SITE_CONFIG = {
   name: 'Reagan Olejarczyk',
   wordmark: 'reagano',
   domain: 'reagano.com',
-  email: 'rolejarczyk97@gmail.com',
+  email: 'hello@reagano.com',
   xHandle: 'rolejarczyk',
   xUrl: 'https://x.com/rolejarczyk',
   githubUrl: 'https://github.com/rolejarczyk',

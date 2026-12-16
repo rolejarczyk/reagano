@@ -1,6 +1,6 @@
 ﻿'use client'
 
-import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Copy, Send } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChromaticImage } from '@/components/ChromaticImage'
 import {
@@ -11,7 +11,6 @@ import { CinematicWarpHero } from '@/components/CinematicWarpHero'
 import {
   BlurRevealText,
   FluidInkRibbon,
-  MagneticScrambleButton,
 } from '@/components/ContactEffects'
 import { LiquidGlass } from '@/components/LiquidGlass'
 import { XTimelineEmbed } from '@/components/XTimelineEmbed'
@@ -75,6 +74,10 @@ export default function HomePage() {
   const [rippleToken, setRippleToken] = useState(0)
   const [contactMode, setContactMode] = useState<'build' | 'stuck'>('build')
   const [copied, setCopied] = useState(false)
+  const [formName, setFormName] = useState('')
+  const [formEmail, setFormEmail] = useState('')
+  const [formMessage, setFormMessage] = useState('')
+  const [formSent, setFormSent] = useState(false)
 
   const lockRef = useRef(false)
   const touchStartY = useRef<number | null>(null)
@@ -109,6 +112,8 @@ export default function HomePage() {
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault()
         goTo(chapterRef.current + 1)
@@ -464,90 +469,192 @@ export default function HomePage() {
           style={{ mixBlendMode: 'multiply' }}
         />
 
-        <div className="relative z-10 mx-auto flex h-full max-w-4xl flex-col justify-center px-6 sm:px-10">
-          <BlurRevealText
-            text="Let's build."
-            active={chapter === 3}
-            className="font-display text-5xl font-bold leading-[0.95] tracking-tighter sm:text-7xl"
-          />
+        <div className="relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-center px-6 pt-16 sm:px-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* Left column: Headline + Balanced Direct Channels (X, Email, Website, GitHub) */}
+            <div className="lg:col-span-6">
+              <BlurRevealText
+                text="Let's build."
+                active={chapter === 3}
+                className="font-display text-5xl font-bold leading-[0.95] tracking-tighter sm:text-7xl"
+              />
 
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-[#141A1D]/70 sm:text-base">
-            Whether you&apos;re shipping something new or stuck on design and frontend direction,
-            send a note.
-          </p>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#141A1D]/70 sm:text-base">
+                Find me on X, drop an email, or send a quick note right here.
+              </p>
 
-          <div className="mt-8 w-fit">
-            <LiquidGlass tone="light" radius={999} strength={16} className="p-1">
-              <div className="inline-flex items-center">
-                {(
-                  [
-                    { id: 'build', label: 'Share what you’re building' },
-                    { id: 'stuck', label: 'Tell me where you’re stuck' },
-                  ] as const
-                ).map((opt) => (
+              {/* Balanced direct links — equal visual weight across X, Email, Website, GitHub */}
+              <div className="mt-8 divide-y divide-[#141A1D]/12 border-y border-[#141A1D]/12">
+                <a
+                  href={SITE_CONFIG.xUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between py-3.5 text-sm transition-colors duration-150 hover:text-[#E4201B]"
+                >
+                  <span className="text-xs font-medium text-[#141A1D]/50">X</span>
+                  <span className="flex items-center gap-1.5 font-display font-semibold">
+                    @{SITE_CONFIG.xHandle}
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+
+                <div className="flex items-center justify-between py-3.5 text-sm">
+                  <span className="text-xs font-medium text-[#141A1D]/50">Email</span>
                   <button
-                    key={opt.id}
                     type="button"
-                    onClick={() => setContactMode(opt.id)}
-                    className="rounded-full px-4 py-2 text-xs font-semibold transition-[background-color,color] duration-200"
-                    style={{
-                      backgroundColor: contactMode === opt.id ? '#141A1D' : 'transparent',
-                      color: contactMode === opt.id ? '#F4F4F0' : '#141A1D',
+                    onClick={() => {
+                      navigator.clipboard?.writeText(SITE_CONFIG.email).catch(() => {})
+                      setCopied(true)
+                      setTimeout(() => setCopied(false), 1800)
                     }}
+                    className="flex items-center gap-2 font-display font-semibold transition-colors duration-150 hover:text-[#E4201B]"
                   >
-                    {opt.label}
+                    <span>{copied ? 'Copied hello@reagano.com' : SITE_CONFIG.email}</span>
+                    {copied ? (
+                      <Check className="h-3.5 w-3.5 text-[#FE7E3C]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5 opacity-60" />
+                    )}
                   </button>
-                ))}
+                </div>
+
+                <a
+                  href="https://reagano.com"
+                  className="group flex items-center justify-between py-3.5 text-sm transition-colors duration-150 hover:text-[#E4201B]"
+                >
+                  <span className="text-xs font-medium text-[#141A1D]/50">Website</span>
+                  <span className="flex items-center gap-1.5 font-display font-semibold">
+                    {SITE_CONFIG.domain}
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+
+                <a
+                  href={SITE_CONFIG.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between py-3.5 text-sm transition-colors duration-150 hover:text-[#E4201B]"
+                >
+                  <span className="text-xs font-medium text-[#141A1D]/50">GitHub</span>
+                  <span className="flex items-center gap-1.5 font-display font-semibold">
+                    github.com/{SITE_CONFIG.xHandle}
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </a>
               </div>
-            </LiquidGlass>
-          </div>
+            </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <MagneticScrambleButton
-              label={SITE_CONFIG.email}
-              copiedLabel={`Copied ${SITE_CONFIG.email}`}
-              copied={copied}
-              icon={copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              onClick={() => {
-                navigator.clipboard?.writeText(SITE_CONFIG.email).catch(() => {})
-                setCopied(true)
-                setTimeout(() => setCopied(false), 1800)
-              }}
-            />
+            {/* Right column: Minimalist Liquid Glass Contact Form */}
+            <div className="lg:col-span-6">
+              <LiquidGlass tone="light" radius={26} strength={18}>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const subject =
+                      contactMode === 'build'
+                        ? `New build note from ${formName || 'a visitor'}`
+                        : `Looking for help — ${formName || 'a visitor'}`
+                    const body = [
+                      formName ? `Name: ${formName}` : '',
+                      formEmail ? `Reply-to: ${formEmail}` : '',
+                      '',
+                      formMessage,
+                    ]
+                      .filter(Boolean)
+                      .join('\n')
+                    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+                      subject
+                    )}&body=${encodeURIComponent(body)}`
+                    setFormSent(true)
+                  }}
+                  className="p-6 sm:p-8"
+                >
+                  <div className="mb-5 flex items-center justify-between gap-2">
+                    <div className="inline-flex rounded-full border border-[#141A1D]/12 bg-white/45 p-0.5">
+                      {(
+                        [
+                          { id: 'build', label: 'Share a build' },
+                          { id: 'stuck', label: 'Get unstuck' },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setContactMode(opt.id)}
+                          className="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150"
+                          style={{
+                            backgroundColor: contactMode === opt.id ? '#141A1D' : 'transparent',
+                            color: contactMode === opt.id ? '#F4F4F0' : '#141A1D',
+                          }}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-            <a
-              href={`mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
-                contactMode === 'build' ? 'Sharing what I am building' : 'Looking for help on a build'
-              )}`}
-              className="group flex items-center gap-1.5 text-sm font-semibold text-[#141A1D]"
-            >
-              <span className="border-b border-transparent transition-[border-color] duration-200 group-hover:border-[#141A1D]">
-                Open email
-              </span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          </div>
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        required
+                        value={formName}
+                        onChange={(e) => {
+                          setFormName(e.target.value)
+                          setFormSent(false)
+                        }}
+                        placeholder="Your name"
+                        aria-label="Your name"
+                        className="w-full border-b border-[#141A1D]/20 bg-transparent py-2 text-sm text-[#141A1D] placeholder:text-[#141A1D]/45 outline-none transition-[border-color] duration-150 focus:border-[#FE7E3C]"
+                      />
+                      <input
+                        type="email"
+                        required
+                        value={formEmail}
+                        onChange={(e) => {
+                          setFormEmail(e.target.value)
+                          setFormSent(false)
+                        }}
+                        placeholder="Your email"
+                        aria-label="Your email"
+                        className="w-full border-b border-[#141A1D]/20 bg-transparent py-2 text-sm text-[#141A1D] placeholder:text-[#141A1D]/45 outline-none transition-[border-color] duration-150 focus:border-[#FE7E3C]"
+                      />
+                    </div>
 
-          <div className="mt-14 flex items-center gap-6 border-t border-[#141A1D]/12 pt-5 text-xs font-medium text-[#141A1D]/65">
-            <a
-              href={SITE_CONFIG.xUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1 transition-colors duration-150 hover:text-[#141A1D]"
-            >
-              X / @{SITE_CONFIG.xHandle}
-              <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
-            </a>
-            <a
-              href={SITE_CONFIG.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-1 transition-colors duration-150 hover:text-[#141A1D]"
-            >
-              GitHub
-              <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity duration-150 group-hover:opacity-100" />
-            </a>
-            <span>{SITE_CONFIG.domain}</span>
+                    <textarea
+                      rows={3}
+                      required
+                      value={formMessage}
+                      onChange={(e) => {
+                        setFormMessage(e.target.value)
+                        setFormSent(false)
+                      }}
+                      placeholder={
+                        contactMode === 'build'
+                          ? 'What are you working on?'
+                          : 'Where are you stuck? A few lines is plenty.'
+                      }
+                      aria-label="Message"
+                      className="w-full resize-none border-b border-[#141A1D]/20 bg-transparent py-2 text-sm text-[#141A1D] placeholder:text-[#141A1D]/45 outline-none transition-[border-color] duration-150 focus:border-[#FE7E3C]"
+                    />
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between gap-4">
+                    <span className="text-xs text-[#141A1D]/55">
+                      {formSent ? 'Draft opened for hello@reagano.com' : 'Goes to hello@reagano.com'}
+                    </span>
+
+                    <button
+                      type="submit"
+                      className="flex items-center gap-2 rounded-full bg-[#141A1D] px-5 py-2.5 text-xs font-semibold text-[#F4F4F0] transition-[background-color,color,transform] duration-150 hover:bg-[#FE7E3C] hover:text-[#111518] active:scale-95"
+                    >
+                      Send note
+                      <Send className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </form>
+              </LiquidGlass>
+            </div>
           </div>
         </div>
       </section>
