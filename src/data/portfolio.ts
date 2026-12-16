@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
   email: 'rolejarczyk97@gmail.com',
   xHandle: 'rolejarczyk',
   xUrl: 'https://x.com/rolejarczyk',
-  githubUrl: 'https://github.com/rolejarczyk/reagano',
+  githubUrl: 'https://github.com/rolejarczyk',
   location: 'United States',
 } as const
 
