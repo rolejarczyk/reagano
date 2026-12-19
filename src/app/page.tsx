@@ -23,6 +23,24 @@ const CHAPTERS = [
   { id: 'contact', label: 'Contact', mode: 'light' as const },
 ]
 
+const CONTACT_TOPICS = [
+  {
+    label: 'Share a build',
+    subject: 'New build note',
+    prompt: 'What are you working on?',
+  },
+  {
+    label: 'Recruit me',
+    subject: 'Job opportunity',
+    prompt: 'Tell me about the role and your team.',
+  },
+  {
+    label: "Let's connect",
+    subject: 'Introduction',
+    prompt: 'A quick intro and what you’d like to talk about.',
+  },
+]
+
 const BENTO_PROJECTS = [
   {
     id: 'obros',
@@ -74,7 +92,7 @@ export default function HomePage() {
   const [hoveredProject, setHoveredProject] = useState<string | null>(null)
   const [pinnedProject, setPinnedProject] = useState<string | null>(null)
   const [projectRipple, setProjectRipple] = useState<{ x: number; y: number } | null>(null)
-  const [contactMode, setContactMode] = useState<'build' | 'stuck'>('build')
+  const [contactTopic, setContactTopic] = useState(CONTACT_TOPICS[0])
   const [copied, setCopied] = useState(false)
   const [formName, setFormName] = useState('')
   const [formEmail, setFormEmail] = useState('')
@@ -584,10 +602,7 @@ export default function HomePage() {
                 <form
                   onSubmit={(e) => {
                     e.preventDefault()
-                    const subject =
-                      contactMode === 'build'
-                        ? `New build note from ${formName || 'a visitor'}`
-                        : `Looking for help — ${formName || 'a visitor'}`
+                    const subject = `${contactTopic.subject} from ${formName || 'a visitor'}`
                     const body = [
                       formName ? `Name: ${formName}` : '',
                       formEmail ? `Reply-to: ${formEmail}` : '',
@@ -604,24 +619,23 @@ export default function HomePage() {
                   className="p-6 sm:p-8"
                 >
                   <div className="mb-5 flex items-center justify-between gap-2">
-                    <div className="inline-flex rounded-full border border-[#141A1D]/12 bg-white/45 p-0.5">
-                      {(
-                        [
-                          { id: 'build', label: 'Share a build' },
-                          { id: 'stuck', label: 'Get unstuck' },
-                        ] as const
-                      ).map((opt) => (
+                    <div role="group" aria-label="Contact topic" className="inline-flex flex-wrap gap-0.5 rounded-2xl border border-[#141A1D]/12 bg-white/45 p-0.5">
+                      {CONTACT_TOPICS.map((topic) => (
                         <button
-                          key={opt.id}
+                          key={topic.label}
                           type="button"
-                          onClick={() => setContactMode(opt.id)}
-                          className="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150"
+                          aria-pressed={contactTopic === topic}
+                          onClick={() => {
+                            setContactTopic(topic)
+                            setFormSent(false)
+                          }}
+                          className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-semibold transition-[background-color,color] duration-150 sm:px-3.5"
                           style={{
-                            backgroundColor: contactMode === opt.id ? '#141A1D' : 'transparent',
-                            color: contactMode === opt.id ? '#F4F4F0' : '#141A1D',
+                            backgroundColor: contactTopic === topic ? '#141A1D' : 'transparent',
+                            color: contactTopic === topic ? '#F4F4F0' : '#141A1D',
                           }}
                         >
-                          {opt.label}
+                          {topic.label}
                         </button>
                       ))}
                     </div>
@@ -663,11 +677,7 @@ export default function HomePage() {
                         setFormMessage(e.target.value)
                         setFormSent(false)
                       }}
-                      placeholder={
-                        contactMode === 'build'
-                          ? 'What are you working on?'
-                          : 'Where are you stuck? A few lines is plenty.'
-                      }
+                      placeholder={contactTopic.prompt}
                       aria-label="Message"
                       className="w-full resize-none border-b border-[#141A1D]/20 bg-transparent py-2 text-sm text-[#141A1D] placeholder:text-[#141A1D]/45 outline-none transition-[border-color] duration-150 focus:border-[#FE7E3C]"
                     />
