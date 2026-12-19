@@ -76,9 +76,7 @@ export function BackgroundRippleGrid({
       raf = requestAnimationFrame(draw)
       if (!activeRef.current || w === 0 || h === 0) return
 
-      // Darker obsidian Black Pearl base (keeping click ripple bright!)
-      ctx.fillStyle = '#040709'
-      ctx.fillRect(0, 0, w, h)
+      ctx.clearRect(0, 0, w, h)
 
       // Prune finished ripples (> 2.6s old)
       const ripples = ripplesRef.current
@@ -156,13 +154,13 @@ export function BackgroundRippleGrid({
 
           if (hov < 0.015 && wave < 0.01) continue
 
-          // Subtle Chromatic Aberration (gentler RGB offset fringe on energized hover/ripple cells)
-          const energy = Math.max(hov * 0.65, wave)
+          // Offset warm and cool copies of the active cells to split their edges.
+          const energy = Math.max(hov * 0.8, wave)
           if (energy > 0.04) {
-            const shift = 1.6 + energy * 1.4
-            ctx.fillStyle = `rgba(228, 32, 27, ${energy * 0.14})`
+            const shift = 1.5 + energy * 2.3
+            ctx.fillStyle = `rgba(228, 51, 29, ${energy * 0.26})`
             ctx.fillRect(x + inset - shift, y + inset, bw, bh)
-            ctx.fillStyle = `rgba(24, 188, 212, ${energy * 0.13})`
+            ctx.fillStyle = `rgba(51, 201, 215, ${energy * 0.24})`
             ctx.fillRect(x + inset + shift, y + inset, bw, bh)
           }
 
@@ -198,19 +196,6 @@ export function BackgroundRippleGrid({
         }
       }
 
-      // Deeper atmospheric vignette
-      const vig = ctx.createRadialGradient(
-        w * 0.5,
-        h * 0.5,
-        Math.min(w, h) * 0.2,
-        w * 0.5,
-        h * 0.5,
-        Math.max(w, h) * 0.82
-      )
-      vig.addColorStop(0, 'rgba(4, 7, 9, 0.14)')
-      vig.addColorStop(1, 'rgba(2, 4, 6, 0.84)')
-      ctx.fillStyle = vig
-      ctx.fillRect(0, 0, w, h)
     }
 
     raf = requestAnimationFrame(draw)
@@ -243,9 +228,9 @@ export function BackgroundRippleGrid({
         })
         if (ripplesRef.current.length > 6) ripplesRef.current.shift()
       }}
-      className="relative h-full w-full cursor-pointer overflow-hidden"
+      className="project-grid-backdrop relative h-full w-full cursor-pointer overflow-hidden"
     >
-      <canvas ref={canvasRef} className="block h-full w-full" />
+      <canvas ref={canvasRef} aria-hidden="true" className="block h-full w-full" />
       <div
         className="grain-overlay pointer-events-none absolute inset-0 opacity-22"
         style={{ mixBlendMode: 'overlay' }}

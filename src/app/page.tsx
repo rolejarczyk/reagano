@@ -3,7 +3,6 @@
 import { ArrowDown, ArrowUpRight, Check, Copy, Send } from 'lucide-react'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ChromaticImage } from '@/components/ChromaticImage'
 import {
   BackgroundRippleGrid,
   ChromaticGradientAnimation,
@@ -346,11 +345,6 @@ export default function HomePage() {
         }}
       >
         <BackgroundRippleGrid active={chapter === 1} rippleOrigin={projectRipple} />
-        <ChromaticImage
-          src="/images/work-systems.jpg"
-          active={chapter === 1}
-          className="project-grid-chromatic"
-        />
 
         <div className="project-grid-overlay">
           {BENTO_PROJECTS.map((project) => (

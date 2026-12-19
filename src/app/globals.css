@@ -551,13 +551,10 @@ textarea:focus-visible {
   }
 }
 
-.project-grid-chromatic {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.3;
-  mask-image: radial-gradient(ellipse 63% 68% at 60% 54%, black 12%, transparent 89%);
-  pointer-events: none;
+.project-grid-backdrop {
+  background:
+    radial-gradient(ellipse at 30% 85%, rgb(106 52 33 / 22%), transparent 54%),
+    radial-gradient(ellipse at 70% 38%, #142a2e, #0a1115 56%, #040709);
 }
 
 .project-grid-overlay {
