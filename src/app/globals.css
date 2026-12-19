@@ -599,7 +599,8 @@ textarea:focus-visible {
   border-radius: 2px;
   background: var(--project-tile-color);
   box-shadow: 0 0 16px color-mix(in srgb, var(--project-tile-color), transparent 37%);
-  transition: transform 170ms ease, box-shadow 170ms ease;
+  translate: var(--project-tile-pull, 0px 0px);
+  transition: translate 230ms cubic-bezier(0.2, 0.75, 0.28, 1.18), transform 170ms ease, box-shadow 170ms ease;
 }
 
 .project-grid-trigger[data-highlighted='true'] span {
@@ -661,5 +662,5 @@ textarea:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .project-grid-card { animation: none; }
-  .project-grid-trigger span { transition: none; }
+  .project-grid-trigger span { translate: none; transition: none; }
 }

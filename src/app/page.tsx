@@ -81,6 +81,7 @@ export default function HomePage() {
   const [formSent, setFormSent] = useState(false)
 
   const lockRef = useRef(false)
+  const magneticTileRef = useRef<HTMLButtonElement | null>(null)
   const touchStartY = useRef<number | null>(null)
   const chapterRef = useRef(chapter)
   chapterRef.current = chapter
@@ -88,6 +89,8 @@ export default function HomePage() {
   const goTo = useCallback((nextIdx: number) => {
     const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, nextIdx))
     if (clamped === chapterRef.current || lockRef.current) return
+    magneticTileRef.current?.style.removeProperty('--project-tile-pull')
+    magneticTileRef.current = null
     lockRef.current = true
     setTransitioning(true)
 
@@ -150,6 +153,39 @@ export default function HomePage() {
 
   const selectedProject = BENTO_PROJECTS.find(({ id }) => id === (hoveredProject ?? pinnedProject))
   const isLight = CHAPTERS[chapter].mode === 'light'
+
+  function clearProjectMagnet() {
+    magneticTileRef.current?.style.removeProperty('--project-tile-pull')
+    magneticTileRef.current = null
+  }
+
+  function pullProjectTile(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return
+
+    const radius = 72
+    let nearest: HTMLButtonElement | null = null
+    let distance = radius
+    let offsetX = 0
+    let offsetY = 0
+    for (const tile of event.currentTarget.querySelectorAll<HTMLButtonElement>('.project-grid-trigger')) {
+      const bounds = tile.getBoundingClientRect()
+      const dx = event.clientX - (bounds.left + bounds.width / 2)
+      const dy = event.clientY - (bounds.top + bounds.height / 2)
+      const candidate = Math.hypot(dx, dy)
+      if (candidate >= distance) continue
+      nearest = tile
+      distance = candidate
+      offsetX = dx
+      offsetY = dy
+    }
+
+    if (magneticTileRef.current !== nearest) clearProjectMagnet()
+    if (!nearest) return
+
+    const strength = distance > 0 ? Math.min(14 / distance, 0.95 * (1 - distance / radius)) : 0
+    nearest.style.setProperty('--project-tile-pull', `${offsetX * strength}px ${offsetY * strength}px`)
+    magneticTileRef.current = nearest
+  }
 
   return (
     <main
@@ -279,6 +315,8 @@ export default function HomePage() {
         aria-label="Projects"
         aria-hidden={chapter !== 1}
         inert={chapter !== 1}
+        onPointerMove={pullProjectTile}
+        onPointerLeave={clearProjectMagnet}
         className="absolute inset-0 transition-[opacity,transform,filter] duration-700"
         style={{
           opacity: chapter === 1 ? 1 : 0,
