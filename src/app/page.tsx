@@ -63,7 +63,7 @@ const BENTO_PROJECTS = [
     year: '2025',
     summary:
       'Reusable React primitives, restrained typography scales, and static Cloudflare Pages launches.',
-    color: '#f4728f',
+    color: '#E4201B',
   },
 ]
 

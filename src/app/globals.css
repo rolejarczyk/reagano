@@ -553,8 +553,9 @@ textarea:focus-visible {
 
 .project-grid-overlay {
   --project-cell: 16px;
-  --project-reach-x: clamp(13rem, 25vw, 18rem);
-  --project-reach-y: clamp(6.5rem, 18dvh, 10rem);
+  --project-reach-x: min(28vw, 14rem);
+  --project-upper-row: max(5rem, calc(50% - 11rem));
+  --project-lower-row: calc(var(--project-upper-row) + 2rem);
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -562,7 +563,7 @@ textarea:focus-visible {
 
 .project-grid-trigger {
   --tile-x: calc(50% - var(--project-reach-x));
-  --tile-y: calc(50% - var(--project-reach-y));
+  --tile-y: var(--project-lower-row);
   position: absolute;
   left: var(--tile-x);
   top: var(--tile-y);
@@ -578,11 +579,18 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
-.project-grid-trigger[data-project='reagano'] { --tile-x: calc(50% + var(--project-reach-x)); }
-.project-grid-trigger[data-project='x-assistant'] { --tile-y: calc(50% + var(--project-reach-y)); }
+.project-grid-trigger[data-project='reagano'] {
+  --tile-x: calc(50% - var(--project-reach-x) / 3);
+  --tile-y: var(--project-upper-row);
+}
+
+.project-grid-trigger[data-project='x-assistant'] {
+  --tile-x: calc(50% + var(--project-reach-x) / 3);
+  --tile-y: var(--project-upper-row);
+}
+
 .project-grid-trigger[data-project='design-systems'] {
   --tile-x: calc(50% + var(--project-reach-x));
-  --tile-y: calc(50% + var(--project-reach-y));
 }
 
 .project-grid-trigger span {
@@ -640,12 +648,12 @@ textarea:focus-visible {
 }
 
 @media (max-width: 639px) {
-  .project-grid-overlay { --project-cell: 12px; }
-  .project-grid-trigger[data-project] { --tile-y: max(5rem, calc(52% - 9rem)); }
-  .project-grid-trigger[data-project='obros'] { --tile-x: 18%; }
-  .project-grid-trigger[data-project='reagano'] { --tile-x: 39%; }
-  .project-grid-trigger[data-project='x-assistant'] { --tile-x: 60%; }
-  .project-grid-trigger[data-project='design-systems'] { --tile-x: 81%; }
+  .project-grid-overlay {
+    --project-cell: 12px;
+    --project-reach-x: 32vw;
+    --project-upper-row: max(4.75rem, calc(52% - 11rem));
+    --project-lower-row: calc(var(--project-upper-row) + 1.5rem);
+  }
   .project-grid-preview { top: 54%; width: min(29rem, 88vw); }
   .project-grid-card-featured { display: block; }
   .project-grid-card-image { display: none; }
