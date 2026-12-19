@@ -69,7 +69,8 @@ const BENTO_PROJECTS = [
 
 export default function HomePage() {
   const [chapter, setChapter] = useState(0)
-  const [transitioning, setTransitioning] = useState(false)
+  const [pendingChapter, setPendingChapter] = useState<number | null>(null)
+  const [hoveredChapter, setHoveredChapter] = useState<number | null>(null)
   const [hoveredProject, setHoveredProject] = useState<string | null>(null)
   const [pinnedProject, setPinnedProject] = useState<string | null>(null)
   const [projectRipple, setProjectRipple] = useState<{ x: number; y: number } | null>(null)
@@ -92,14 +93,14 @@ export default function HomePage() {
     magneticTileRef.current?.style.removeProperty('--project-tile-pull')
     magneticTileRef.current = null
     lockRef.current = true
-    setTransitioning(true)
+    setPendingChapter(clamped)
 
     setTimeout(() => {
       setChapter(clamped)
     }, 220)
 
     setTimeout(() => {
-      setTransitioning(false)
+      setPendingChapter(null)
       lockRef.current = false
     }, 680)
   }, [])
@@ -152,6 +153,7 @@ export default function HomePage() {
   }
 
   const selectedProject = BENTO_PROJECTS.find(({ id }) => id === (hoveredProject ?? pinnedProject))
+  const highlightedChapter = pendingChapter ?? chapter
   const isLight = CHAPTERS[chapter].mode === 'light'
 
   function clearProjectMagnet() {
@@ -195,7 +197,7 @@ export default function HomePage() {
     >
       {/* Adaptive borderless top bar with Liquid Glass navigation capsule */}
       <header
-        className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-4 transition-colors duration-500 sm:px-10 sm:py-5"
+        className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-3 py-4 transition-colors duration-500 sm:px-10 sm:py-5"
         style={{ color: isLight ? '#141A1D' : '#F4F4F0' }}
       >
         <button
@@ -212,33 +214,43 @@ export default function HomePage() {
           strength={18}
           className="px-1.5 py-1"
         >
-          <nav aria-label="Primary chapters" className="flex items-center gap-0.5 sm:gap-1">
-            {CHAPTERS.map((ch, idx) => {
-              const active = chapter === idx
-              return (
-                <button
-                  key={ch.id}
-                  type="button"
-                  onClick={() => goTo(idx)}
-                  className="rounded-full px-3 py-1 text-xs font-medium tracking-tight transition-[background-color,color,opacity] duration-200 sm:px-3.5"
-                  style={{
-                    backgroundColor: active
-                      ? isLight
-                        ? 'rgba(20, 26, 29, 0.12)'
-                        : 'rgba(255, 255, 255, 0.14)'
-                      : 'transparent',
-                    opacity: active ? 1 : 0.62,
-                    boxShadow: active
-                      ? isLight
-                        ? 'inset 0 1px 1px rgba(255,255,255,0.75)'
-                        : 'inset 0 1px 1px rgba(255,255,255,0.35)'
-                      : 'none',
-                  }}
-                >
-                  {ch.label}
-                </button>
-              )
-            })}
+          <nav
+            aria-label="Primary chapters"
+            className="chapter-menu"
+            data-tone={isLight ? 'light' : 'dark'}
+            style={{
+              '--selected-chapter': highlightedChapter,
+              '--hovered-chapter': hoveredChapter ?? highlightedChapter,
+            } as React.CSSProperties}
+            onPointerLeave={() => setHoveredChapter(null)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setHoveredChapter(null)
+            }}
+          >
+            <span aria-hidden="true" className="chapter-menu-indicator chapter-menu-selected" />
+            <span
+              aria-hidden="true"
+              className="chapter-menu-indicator chapter-menu-hover"
+              data-visible={hoveredChapter !== null && hoveredChapter !== highlightedChapter}
+            />
+            {CHAPTERS.map((ch, idx) => (
+              <button
+                key={ch.id}
+                type="button"
+                className="chapter-menu-item"
+                aria-current={chapter === idx ? 'step' : undefined}
+                data-highlighted={highlightedChapter === idx}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setHoveredChapter(idx)
+                }}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(':focus-visible')) setHoveredChapter(idx)
+                }}
+                onClick={() => goTo(idx)}
+              >
+                <span>{ch.label}</span>
+              </button>
+            ))}
           </nav>
         </LiquidGlass>
       </header>
@@ -689,10 +701,10 @@ export default function HomePage() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-300"
         style={{
-          opacity: transitioning ? 0.56 : 0,
+          opacity: pendingChapter !== null ? 0.56 : 0,
           background:
             'radial-gradient(circle at 55% 45%, rgba(254,126,60,0.85), rgba(228,32,27,0.55) 38%, rgba(14,104,115,0.75) 72%, rgba(14,24,27,0.95) 100%)',
-          backdropFilter: transitioning ? 'blur(18px)' : 'blur(0px)',
+          backdropFilter: pendingChapter !== null ? 'blur(18px)' : 'blur(0px)',
         }}
       />
     </main>
