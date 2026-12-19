@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { ArrowDown, ArrowUpRight, Check, Copy, Send } from 'lucide-react'
+import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChromaticImage } from '@/components/ChromaticImage'
 import {
@@ -345,6 +346,11 @@ export default function HomePage() {
         }}
       >
         <BackgroundRippleGrid active={chapter === 1} rippleOrigin={projectRipple} />
+        <ChromaticImage
+          src="/images/work-systems.jpg"
+          active={chapter === 1}
+          className="project-grid-chromatic"
+        />
 
         <div className="project-grid-overlay">
           {BENTO_PROJECTS.map((project) => (
@@ -386,13 +392,8 @@ export default function HomePage() {
 
         <div id="chapter-project-preview" className="project-grid-preview">
           {selectedProject ? (
-            <LiquidGlass
+            <article
               key={selectedProject.id}
-              tone="dark"
-              clarity="crystal"
-              radius={24}
-              strength={44}
-              aberration={0.3}
               className="project-grid-card"
               style={{ borderColor: selectedProject.color + '70' }}
             >
@@ -413,15 +414,17 @@ export default function HomePage() {
                 </div>
                 {selectedProject.featuredImage && (
                   <div className="project-grid-card-image">
-                    <ChromaticImage
+                    <Image
                       src={selectedProject.featuredImage}
                       alt="Obros Web Design architectural glass composition"
-                      active={chapter === 1}
+                      fill
+                      sizes="180px"
+                      className="object-cover"
                     />
                   </div>
                 )}
               </div>
-            </LiquidGlass>
+            </article>
           ) : (
             <p className="project-grid-hint">Explore a colored tile. Click or tap to pin its project.</p>
           )}
