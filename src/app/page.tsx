@@ -32,7 +32,7 @@ const BENTO_PROJECTS = [
     year: '2025',
     summary:
       'Custom websites, brand identities, and responsive frontend systems built for clients.',
-    span: 'lg:col-span-7',
+    color: '#FE7E3C',
     featuredImage: '/images/work-obros.jpg',
   },
   {
@@ -43,7 +43,7 @@ const BENTO_PROJECTS = [
     year: '2026',
     summary:
       'Chromatic simplicity site built with real-time WebGL liquify physics and optical liquid glass.',
-    span: 'lg:col-span-5',
+    color: '#56ddda',
   },
   {
     id: 'x-assistant',
@@ -53,7 +53,7 @@ const BENTO_PROJECTS = [
     year: '2026',
     summary:
       'T3 workflow turning shipped milestones and design notes directly into ready-to-review X drafts.',
-    span: 'lg:col-span-5',
+    color: '#ffc66d',
   },
   {
     id: 'design-systems',
@@ -63,15 +63,16 @@ const BENTO_PROJECTS = [
     year: '2025',
     summary:
       'Reusable React primitives, restrained typography scales, and static Cloudflare Pages launches.',
-    span: 'lg:col-span-7',
+    color: '#f4728f',
   },
 ]
 
 export default function HomePage() {
   const [chapter, setChapter] = useState(0)
   const [transitioning, setTransitioning] = useState(false)
-  const [activeProject, setActiveProject] = useState('obros')
-  const [rippleToken, setRippleToken] = useState(0)
+  const [hoveredProject, setHoveredProject] = useState<string | null>(null)
+  const [pinnedProject, setPinnedProject] = useState<string | null>(null)
+  const [projectRipple, setProjectRipple] = useState<{ x: number; y: number } | null>(null)
   const [contactMode, setContactMode] = useState<'build' | 'stuck'>('build')
   const [copied, setCopied] = useState(false)
   const [formName, setFormName] = useState('')
@@ -147,6 +148,7 @@ export default function HomePage() {
     else goTo(chapter - 1)
   }
 
+  const selectedProject = BENTO_PROJECTS.find(({ id }) => id === (hoveredProject ?? pinnedProject))
   const isLight = CHAPTERS[chapter].mode === 'light'
 
   return (
@@ -273,9 +275,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CHAPTER 02: Projects — 16px/12px Micro-Ripple Grid + Crystal High-Aberration Liquid Glass Bento */}
       <section
+        aria-label="Projects"
         aria-hidden={chapter !== 1}
+        inert={chapter !== 1}
         className="absolute inset-0 transition-[opacity,transform,filter] duration-700"
         style={{
           opacity: chapter === 1 ? 1 : 0,
@@ -284,110 +287,94 @@ export default function HomePage() {
           pointerEvents: chapter === 1 ? 'auto' : 'none',
           zIndex: chapter === 1 ? 10 : 1,
         }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') {
+            setHoveredProject(null)
+            setPinnedProject(null)
+          }
+        }}
       >
-        <BackgroundRippleGrid active={chapter === 1} rippleToken={rippleToken} />
+        <BackgroundRippleGrid active={chapter === 1} rippleOrigin={projectRipple} />
 
-        <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-6xl flex-col justify-center px-5 pt-14 text-[#F4F4F0] sm:px-12">
-          <div className="pointer-events-auto grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-12">
-            {BENTO_PROJECTS.map((proj) => {
-              const selected = activeProject === proj.id
-              return (
-                <div key={proj.id} className={proj.span}>
-                  <LiquidGlass
-                    tone="dark"
-                    clarity="crystal"
-                    radius={24}
-                    strength={44}
-                    aberration={0.3}
-                    className="h-full transition-transform duration-200 hover:-translate-y-0.5"
-                    style={{
-                      borderColor: selected
-                        ? 'rgba(254, 126, 60, 0.42)'
-                        : 'rgba(255, 255, 255, 0.20)',
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveProject(proj.id)
-                        setRippleToken((n) => n + 1)
-                      }}
-                      className="flex h-full w-full flex-col justify-between p-5 text-left sm:p-6"
-                    >
-                      {proj.featuredImage ? (
-                        <div className="grid h-full grid-cols-1 items-center gap-5 sm:grid-cols-12">
-                          <div className="flex h-full flex-col justify-between sm:col-span-7">
-                            <div className="flex items-center justify-between text-[11px] font-medium text-white/50">
-                              <span>{proj.role}</span>
-                              <span className="tabular-nums">{proj.year}</span>
-                            </div>
-                            <div className="my-4">
-                              <h2
-                                className="font-display text-4xl font-bold leading-[0.9] tracking-tighter sm:text-5xl"
-                                style={{
-                                  color: 'rgba(255,255,255,0.92)',
-                                  textShadow: '0 0 24px rgba(254,126,60,0.22)',
-                                }}
-                              >
-                                {proj.title}
-                              </h2>
-                              <p className="mt-3 text-xs leading-relaxed text-white/74 sm:text-sm">
-                                {proj.summary}
-                              </p>
-                            </div>
-                            <span className="text-[11px] font-semibold text-[#FE7E3C]">
-                              {proj.subtitle}
-                            </span>
-                          </div>
+        <div className="project-grid-overlay">
+          {BENTO_PROJECTS.map((project) => (
+            <button
+              key={project.id}
+              type="button"
+              aria-label={project.subtitle === 'Obros Web Design' ? project.subtitle : project.title}
+              aria-pressed={pinnedProject === project.id}
+              aria-controls="chapter-project-preview"
+              className="project-grid-trigger"
+              data-project={project.id}
+              data-highlighted={selectedProject?.id === project.id}
+              style={{ '--project-tile-color': project.color } as React.CSSProperties}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== 'touch') setHoveredProject(project.id)
+              }}
+              onPointerLeave={() => setHoveredProject(null)}
+              onFocus={(event) => {
+                if (event.currentTarget.matches(':focus-visible')) setHoveredProject(project.id)
+              }}
+              onBlur={() => setHoveredProject(null)}
+              onClick={(event) => {
+                const tile = event.currentTarget.getBoundingClientRect()
+                const section = event.currentTarget.closest('section')?.getBoundingClientRect()
+                if (section?.width && section.height) {
+                  setProjectRipple({
+                    x: (tile.left + tile.width / 2 - section.left) / section.width,
+                    y: (tile.top + tile.height / 2 - section.top) / section.height,
+                  })
+                }
+                setHoveredProject(null)
+                setPinnedProject((previous) => previous === project.id ? null : project.id)
+              }}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
+        </div>
 
-                          <div className="hidden h-44 sm:col-span-5 sm:block">
-                            <ChromaticImage
-                              src={proj.featuredImage}
-                              alt="Obros Web Design architectural glass composition"
-                              active={chapter === 1}
-                            />
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex items-center justify-between text-[11px] font-medium text-white/48">
-                            <span>{proj.role}</span>
-                            <span className="tabular-nums">{proj.year}</span>
-                          </div>
-                          <div className="my-4">
-                            <h2
-                              className="font-display text-2xl font-bold tracking-tight sm:text-3xl"
-                              style={{
-                                color: selected
-                                  ? 'rgba(255,255,255,0.95)'
-                                  : 'rgba(244,244,240,0.82)',
-                              }}
-                            >
-                              {proj.title}
-                            </h2>
-                            <p className="mt-2 text-xs leading-relaxed text-white/70 sm:text-sm">
-                              {proj.summary}
-                            </p>
-                          </div>
-                          <div className="flex items-center justify-between text-[11px] text-white/45">
-                            <span>{proj.subtitle}</span>
-                            <span
-                              className="h-1.5 w-1.5 rounded-full transition-colors duration-200"
-                              style={{
-                                backgroundColor: selected
-                                  ? '#FE7E3C'
-                                  : 'rgba(255,255,255,0.22)',
-                              }}
-                            />
-                          </div>
-                        </>
-                      )}
-                    </button>
-                  </LiquidGlass>
+        <div id="chapter-project-preview" className="project-grid-preview">
+          {selectedProject ? (
+            <LiquidGlass
+              key={selectedProject.id}
+              tone="dark"
+              clarity="crystal"
+              radius={24}
+              strength={44}
+              aberration={0.3}
+              className="project-grid-card"
+              style={{ borderColor: selectedProject.color + '70' }}
+            >
+              <div className={selectedProject.featuredImage ? 'project-grid-card-content project-grid-card-featured' : 'project-grid-card-content'}>
+                <div>
+                  <div className="flex flex-wrap justify-between gap-x-3 text-xs font-medium text-white/65">
+                    <span>{selectedProject.role}</span>
+                    <span className="tabular-nums">{selectedProject.year}</span>
+                  </div>
+                  <h2 className="font-display my-2 text-3xl font-bold leading-none tracking-tight text-white sm:text-4xl">
+                    {selectedProject.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-white/80">{selectedProject.summary}</p>
+                  <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold" style={{ color: selectedProject.color }}>
+                    <span>{selectedProject.subtitle}</span>
+                    {pinnedProject === selectedProject.id && <span className="text-white/75">Pinned</span>}
+                  </p>
                 </div>
-              )
-            })}
-          </div>
+                {selectedProject.featuredImage && (
+                  <div className="project-grid-card-image">
+                    <ChromaticImage
+                      src={selectedProject.featuredImage}
+                      alt="Obros Web Design architectural glass composition"
+                      active={chapter === 1}
+                    />
+                  </div>
+                )}
+              </div>
+            </LiquidGlass>
+          ) : (
+            <p className="project-grid-hint">Explore a colored tile. Click or tap to pin its project.</p>
+          )}
         </div>
       </section>
 

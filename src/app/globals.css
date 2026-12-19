@@ -550,3 +550,108 @@ textarea:focus-visible {
     animation: none;
   }
 }
+
+.project-grid-overlay {
+  --project-cell: 16px;
+  --project-reach-x: clamp(13rem, 25vw, 18rem);
+  --project-reach-y: clamp(6.5rem, 18dvh, 10rem);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.project-grid-trigger {
+  --tile-x: calc(50% - var(--project-reach-x));
+  --tile-y: calc(50% - var(--project-reach-y));
+  position: absolute;
+  left: var(--tile-x);
+  top: var(--tile-y);
+  left: round(down, var(--tile-x), var(--project-cell));
+  top: round(down, var(--tile-y), var(--project-cell));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(calc((var(--project-cell) - 44px) / 2), calc((var(--project-cell) - 44px) / 2));
+  border-radius: 0.35rem;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.project-grid-trigger[data-project='reagano'] { --tile-x: calc(50% + var(--project-reach-x)); }
+.project-grid-trigger[data-project='x-assistant'] { --tile-y: calc(50% + var(--project-reach-y)); }
+.project-grid-trigger[data-project='design-systems'] {
+  --tile-x: calc(50% + var(--project-reach-x));
+  --tile-y: calc(50% + var(--project-reach-y));
+}
+
+.project-grid-trigger span {
+  width: calc(var(--project-cell) - 2px);
+  height: calc(var(--project-cell) - 2px);
+  border-radius: 2px;
+  background: var(--project-tile-color);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--project-tile-color), transparent 37%);
+  transition: transform 170ms ease, box-shadow 170ms ease;
+}
+
+.project-grid-trigger[data-highlighted='true'] span {
+  transform: scale(1.22);
+  box-shadow: 0 0 22px var(--project-tile-color);
+}
+
+.project-grid-trigger[aria-pressed='true'] span {
+  outline: 1px solid var(--project-tile-color);
+  outline-offset: 3px;
+}
+
+.project-grid-trigger:focus-visible {
+  outline: 2px solid #f4f4f0;
+  outline-offset: -2px;
+}
+
+.project-grid-preview {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(32rem, 70vw);
+  transform: translate(-50%, -50%);
+  color: #f4f4f0;
+  pointer-events: none;
+}
+
+.project-grid-hint {
+  width: fit-content;
+  margin: auto;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.4rem;
+  background: #040709da;
+  color: #d2d5d3;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.project-grid-card { animation: project-grid-pop 200ms var(--ease-out-expo) both; }
+.project-grid-card-content { padding: clamp(1rem, 3vw, 1.6rem); }
+.project-grid-card-featured { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 0.9rem; }
+.project-grid-card-image { height: 8rem; }
+
+@keyframes project-grid-pop {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 639px) {
+  .project-grid-overlay { --project-cell: 12px; }
+  .project-grid-trigger[data-project] { --tile-y: max(5rem, calc(52% - 9rem)); }
+  .project-grid-trigger[data-project='obros'] { --tile-x: 18%; }
+  .project-grid-trigger[data-project='reagano'] { --tile-x: 39%; }
+  .project-grid-trigger[data-project='x-assistant'] { --tile-x: 60%; }
+  .project-grid-trigger[data-project='design-systems'] { --tile-x: 81%; }
+  .project-grid-preview { top: 54%; width: min(29rem, 88vw); }
+  .project-grid-card-featured { display: block; }
+  .project-grid-card-image { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-grid-card { animation: none; }
+  .project-grid-trigger span { transition: none; }
+}

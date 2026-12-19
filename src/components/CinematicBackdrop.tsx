@@ -1,22 +1,14 @@
 'use client'
 
 import { useEffect, useId, useRef } from 'react'
-import { GITHUB_CONTRIBUTION_LEVELS } from '@/lib/githubGrid'
 
-/**
- * Aceternity-inspired Background Ripple Effect blended silently with rolejarczyk's
- * real 368-day GitHub contribution intensity levels:
- *  - Crisp full-screen interactive cell matrix (click anywhere OR trigger rippleToken to send an
- *    expanding luminous wave across every box)
- *  - Subtle per-box hover highlight + soft fade trail as your pointer glides over boxes
- *  - Silent warm Burnt Orange / Crimson / Lagoon embers baked into your real active days
- */
+/** Draws the original dark micro-grid, hover trail, and chromatic click ripple. */
 export function BackgroundRippleGrid({
   active,
-  rippleToken = 0,
+  rippleOrigin,
 }: {
   active: boolean
-  rippleToken?: number
+  rippleOrigin?: { x: number; y: number } | null
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const activeRef = useRef(active)
@@ -25,17 +17,17 @@ export function BackgroundRippleGrid({
   const gridDimsRef = useRef({ cols: 26, rows: 14 })
   activeRef.current = active
 
-  // Launch a subtle ripple from center-left whenever the user selects a different project
+  // Project tiles sit above the canvas, so pass their click positions in.
   useEffect(() => {
-    if (!rippleToken) return
+    if (!rippleOrigin) return
     const { cols, rows } = gridDimsRef.current
     ripplesRef.current.push({
-      col: Math.floor(cols * (0.25 + Math.random() * 0.5)),
-      row: Math.floor(rows * (0.3 + Math.random() * 0.4)),
+      col: Math.floor(cols * rippleOrigin.x),
+      row: Math.floor(rows * rippleOrigin.y),
       born: performance.now(),
     })
     if (ripplesRef.current.length > 6) ripplesRef.current.shift()
-  }, [rippleToken])
+  }, [rippleOrigin])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -51,7 +43,6 @@ export function BackgroundRippleGrid({
     let cellW = 56
     let cellH = 56
     let hoverTrail = new Float32Array(cols * rows)
-    let contribMap = new Uint8Array(cols * rows)
 
     const rebuildGrid = () => {
       // Exact squares divisible by 4: 16x16px desktop, 12x12px mobile
@@ -62,28 +53,7 @@ export function BackgroundRippleGrid({
       rows = Math.max(16, Math.ceil(h / size))
       gridDimsRef.current = { cols, rows }
       hoverTrail = new Float32Array(cols * rows)
-      contribMap = new Uint8Array(cols * rows)
 
-      // Collect the non-zero real contribution levels and scatter them evenly
-      // across the whole grid using a deterministic golden-ratio / Halton sequence
-      // (eliminates horizontal bunching while preserving your real intensity distribution).
-      const activeLevels = GITHUB_CONTRIBUTION_LEVELS.filter((v) => v > 0)
-      const count = Math.max(activeLevels.length * 4, Math.min(180, Math.floor((cols * rows) * 0.028)))
-      const phiX = 0.61803398875
-      const phiY = 0.32471795724
-      for (let k = 0; k < count; k++) {
-        const u = (k * phiX + 0.13) % 1
-        const v = (k * phiY + 0.29) % 1
-        // Tiny deterministic jitter so points never align on diagonal lattices
-        const jx = (Math.sin(k * 12.9898) * 43758.5453) % 1
-        const jy = (Math.sin(k * 78.233) * 19341.1234) % 1
-        const fx = (u + (Math.abs(jx) - 0.5) * 0.04 + 1) % 1
-        const fy = (v + (Math.abs(jy) - 0.5) * 0.04 + 1) % 1
-        const c = Math.min(cols - 1, Math.floor(fx * cols))
-        const r = Math.min(rows - 1, Math.floor(fy * rows))
-        const lvl = activeLevels.length > 0 ? activeLevels[k % activeLevels.length] : ((k % 4) + 1)
-        contribMap[r * cols + c] = lvl
-      }
     }
 
     const resize = () => {
@@ -158,7 +128,7 @@ export function BackgroundRippleGrid({
       }
       ctx.stroke()
 
-      // Pass 2: Darker resting contribution embers + subtle chromatic RGB fringe + vibrant click ripple
+      // Pass 2: Chromatic hover trails and click ripples
       const inset = 1
       const bw = Math.max(1, cellW - inset * 2)
       const bh = Math.max(1, cellH - inset * 2)
@@ -168,7 +138,6 @@ export function BackgroundRippleGrid({
         for (let c = 0; c < cols; c++) {
           const x = c * cellW
           const idx = r * cols + c
-          const lvl = contribMap[idx]
           const hov = hoverTrail[idx]
 
           // Expanding Aceternity wave ripple intensity (tuned for 16px squares)
@@ -185,20 +154,7 @@ export function BackgroundRippleGrid({
             }
           }
 
-          if (lvl === 0 && hov < 0.015 && wave < 0.01) continue
-
-          // Darker, moody silent contribution cells
-          if (lvl > 0) {
-            ctx.fillStyle =
-              lvl === 4
-                ? 'rgba(180, 74, 30, 0.17)'
-                : lvl === 3
-                  ? 'rgba(150, 26, 20, 0.14)'
-                  : lvl === 2
-                    ? 'rgba(92, 54, 42, 0.13)'
-                    : 'rgba(12, 76, 86, 0.13)'
-            ctx.fillRect(x + inset, y + inset, bw, bh)
-          }
+          if (hov < 0.015 && wave < 0.01) continue
 
           // Subtle Chromatic Aberration (gentler RGB offset fringe on energized hover/ripple cells)
           const energy = Math.max(hov * 0.65, wave)
