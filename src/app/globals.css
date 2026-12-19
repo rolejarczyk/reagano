@@ -741,6 +741,10 @@ textarea:focus-visible {
 
 .chapter-menu-item:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 
+@media (max-width: 359px) {
+  .chapter-menu-item { font-size: 0.72rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chapter-menu-indicator,
   .chapter-menu-item span { transition: none; }
