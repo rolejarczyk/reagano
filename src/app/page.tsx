@@ -1,7 +1,6 @@
 ﻿'use client'
 
-import { ArrowDown, ArrowUpRight, Check, Copy, Send } from 'lucide-react'
-import Image from 'next/image'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Send } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   BackgroundRippleGrid,
@@ -44,39 +43,49 @@ const CONTACT_TOPICS = [
 const BENTO_PROJECTS = [
   {
     id: 'obros',
-    title: 'obros.',
-    subtitle: 'Obros Web Design',
+    title: 'Obros Web Design',
+    displayTitle: 'Obros.',
+    slug: 'obros-web-design',
+    topics: ['Web design', 'Brand identity', 'Frontend'],
     role: 'Co-Founder, Design & Engineering',
     year: '2025',
     summary:
       'Custom websites, brand identities, and responsive frontend systems built for clients.',
     color: '#FE7E3C',
-    featuredImage: '/images/work-obros.jpg',
   },
   {
     id: 'reagano',
     title: 'reagano.com',
-    subtitle: 'Personal Portfolio',
+    displayTitle: 'reagano.com',
+    slug: 'reagano-story-engine',
+    topics: ['Next.js', 'WebGL', 'Cloudflare'],
     role: 'Design & Frontend',
     year: '2026',
     summary:
-      'Chromatic simplicity site built with real-time WebGL liquify physics and optical liquid glass.',
+      'My portfolio for sharing projects and meeting other builders. Built with Next.js and interactive WebGL.',
     color: '#56ddda',
   },
   {
     id: 'x-assistant',
     title: 'X Drafting Assistant',
-    subtitle: 'Workspace Workflow',
+    displayTitle: 'Assistant',
+    displayLead: 'X Drafting',
+    slug: 'x-build-dispatch',
+    topics: ['T3', 'X', 'Workflow design'],
     role: 'System Design',
     year: '2026',
     summary:
-      'T3 workflow turning shipped milestones and design notes directly into ready-to-review X drafts.',
+      'A T3 workflow that turns project milestones and design notes into X drafts I can review before posting.',
     color: '#ffc66d',
   },
   {
     id: 'design-systems',
     title: 'Frontend Design Systems',
-    subtitle: 'Component Architecture',
+    displayTitle: 'Systems',
+    displayLead: 'Frontend',
+    displayPrefix: 'Design',
+    slug: 'custom-design-systems',
+    topics: ['React', 'TypeScript', 'Cloudflare'],
     role: 'Frontend Architect',
     year: '2025',
     summary:
@@ -170,7 +179,7 @@ export default function HomePage() {
     else goTo(chapter - 1)
   }
 
-  const selectedProject = BENTO_PROJECTS.find(({ id }) => id === (hoveredProject ?? pinnedProject))
+  const selectedProject = BENTO_PROJECTS.find(({ id }) => id === (pinnedProject ?? hoveredProject))
   const highlightedChapter = pendingChapter ?? chapter
   const isLight = CHAPTERS[chapter].mode === 'light'
 
@@ -347,7 +356,7 @@ export default function HomePage() {
         inert={chapter !== 1}
         onPointerMove={pullProjectTile}
         onPointerLeave={clearProjectMagnet}
-        className="absolute inset-0 transition-[opacity,transform,filter] duration-700"
+        className="project-stage absolute inset-0 transition-[opacity,transform,filter] duration-700"
         style={{
           opacity: chapter === 1 ? 1 : 0,
           transform: chapter === 1 ? 'scale(1)' : 'scale(1.04)',
@@ -357,6 +366,9 @@ export default function HomePage() {
         }}
         onKeyDown={(event) => {
           if (event.key === 'Escape') {
+            if (event.target instanceof HTMLAnchorElement) {
+              event.currentTarget.querySelector<HTMLButtonElement>('.project-grid-trigger[aria-pressed="true"]')?.focus()
+            }
             setHoveredProject(null)
             setPinnedProject(null)
           }
@@ -369,7 +381,7 @@ export default function HomePage() {
             <button
               key={project.id}
               type="button"
-              aria-label={project.subtitle === 'Obros Web Design' ? project.subtitle : project.title}
+              aria-label={project.title}
               aria-pressed={pinnedProject === project.id}
               aria-controls="chapter-project-preview"
               className="project-grid-trigger"
@@ -406,34 +418,27 @@ export default function HomePage() {
           {selectedProject ? (
             <article
               key={selectedProject.id}
-              className="project-grid-card"
-              style={{ borderColor: selectedProject.color + '70' }}
+              className="project-detail"
+              style={{ '--project-accent': selectedProject.color } as React.CSSProperties}
             >
-              <div className={selectedProject.featuredImage ? 'project-grid-card-content project-grid-card-featured' : 'project-grid-card-content'}>
-                <div>
-                  <div className="flex flex-wrap justify-between gap-x-3 text-xs font-medium text-white/65">
-                    <span>{selectedProject.role}</span>
-                    <span className="tabular-nums">{selectedProject.year}</span>
-                  </div>
-                  <h2 className="font-display my-2 text-3xl font-bold leading-none tracking-tight text-white sm:text-4xl">
-                    {selectedProject.title}
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-white/80">{selectedProject.summary}</p>
-                  <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold" style={{ color: selectedProject.color }}>
-                    <span>{selectedProject.subtitle}</span>
-                    {pinnedProject === selectedProject.id && <span className="text-white/75">Pinned</span>}
-                  </p>
-                </div>
-                {selectedProject.featuredImage && (
-                  <div className="project-grid-card-image">
-                    <Image
-                      src={selectedProject.featuredImage}
-                      alt="Obros Web Design architectural glass composition"
-                      fill
-                      sizes="180px"
-                      className="object-cover"
-                    />
-                  </div>
+              <div className="project-detail-meta">
+                <span>{selectedProject.role}</span>
+                <span>{selectedProject.year}</span>
+              </div>
+              <h2 className="project-detail-title" aria-label={selectedProject.title}>
+                {selectedProject.displayLead && <>{selectedProject.displayLead}<br /></>}
+                {selectedProject.displayPrefix && `${selectedProject.displayPrefix} `}
+                <span>{selectedProject.displayTitle}</span>
+              </h2>
+              <p className="project-detail-summary">{selectedProject.summary}</p>
+              <div className="project-detail-footer">
+                <ul className="project-detail-topics" aria-label="Project topics">
+                  {selectedProject.topics.map((topic) => <li key={topic}>{topic}</li>)}
+                </ul>
+                {pinnedProject === selectedProject.id && (
+                  <a className="project-detail-link" href={`/work#${selectedProject.slug}`}>
+                    View project <ArrowRight aria-hidden="true" size={19} />
+                  </a>
                 )}
               </div>
             </article>
